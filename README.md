@@ -12,9 +12,9 @@ A lossless PNG squeezer: it re-encodes 1280x720 screenshots into the smallest PN
 
 - decodes the stored PNG to RGBA with its own decoder,
 - screens the forms a PNG can hold the image in — palette (by count and by luminance), grey, RGB, RGBA, with a tRNS key when one transparent value covers every non-opaque pixel — and the filters each row can carry (one fixed filter, or per-row by the minimum-sum, distinct-pairs, or brute-force heuristics),
-- weighs every choice by zlib at level 6, then writes the best two screenings with the smallest deflate stream found across levels 6–9, default and filtered strategies.
+- weighs every choice by zlib at level 6, then writes the best two screenings with the smallest deflate stream found across levels 6–9, default and filtered strategies — or, on the winner, its own optimal-parsing deflate in the manner of zopfli (a shortest-path parse under a Huffman cost model, iterated, with two match candidates per position and dynamic or fixed blocks with block splitting), keeping whichever stream is smaller.
 
-Everything is deterministic: fixed work, no clock, no randomness, so two runs agree byte for byte. Practice-set score: **705,542 of 1,000,000** (all 8 instances exact; the scale compressor's own size scores 666,667).
+Everything is deterministic: fixed work, no clock, no randomness, so two runs agree byte for byte. Practice-set score: **713,084 of 1,000,000** (all 8 instances exact; the scale compressor's own size scores 666,667).
 
 ## Local run
 
